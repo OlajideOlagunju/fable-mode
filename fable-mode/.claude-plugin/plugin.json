@@ -1,0 +1,13 @@
+{
+  "name": "fable-mode",
+  "displayName": "Fable Mode",
+  "version": "1.0.0",
+  "description": "Bundles the Fable Method skill and a UserPromptSubmit hook that activates it automatically on any non-Claude-5 model (silent on Claude 5+).",
+  "author": {
+    "name": "Ola Olagunju"
+  },
+  "homepage": "https://github.com/OlajideOlagunju/fable-mode",
+  "repository": "https://github.com/OlajideOlagunju/fable-mode",
+  "license": "MIT",
+  "keywords": ["skill", "hook", "working-discipline", "model-gated", "fable-method"]
+}

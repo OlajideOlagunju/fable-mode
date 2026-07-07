@@ -1,0 +1,10 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (none committed, but guard against accidental installs)
+node_modules/
+npm-debug.log*

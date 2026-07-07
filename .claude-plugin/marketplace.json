@@ -1,0 +1,14 @@
+{
+  "name": "fable-mode-marketplace",
+  "owner": {
+    "name": "Ola Olagunju"
+  },
+  "plugins": [
+    {
+      "name": "fable-mode",
+      "source": "./fable-mode",
+      "description": "Auto-activates the Fable Method working discipline on any non-Claude-5 model; stays silent on Claude 5+.",
+      "version": "1.0.0"
+    }
+  ]
+}
