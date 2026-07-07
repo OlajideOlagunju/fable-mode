@@ -1,24 +1,24 @@
 # Fable Mode — a model-gated Claude Code plugin
 
 A Claude Code plugin that makes the **Fable Method** working discipline switch on
-**automatically — but only when a session is _not_ running a Claude 5-family model**. On
-Claude 5+ it stays completely silent (those models don't need the scaffolding).
+**automatically on every model _except_ Fable 5**. Fable 5 authored the method and already
+works this way, so it gets nothing; every other model (Sonnet 5, Opus 4.8, Haiku 4.5,
+anything else) gets the discipline injected.
 
 It's two parts, bundled together:
 
 - **Skill** — `The Fable Method`: a five-gate task loop (Scope → Evidence → Adversarial
   reasoning → Verify → Calibrated report) plus standing working habits.
 - **Hook** — a `UserPromptSubmit` gate that reads the live session model and injects the
-  activation directive only when the model's **family major version is below 5**.
+  activation directive unless the model is **Fable 5**.
 
 ## Why a hook (and not just the skill)?
 
 A skill is model-invoked — the model decides whether to load it. That can't reliably
 condition on "which model am I?" A hook runs deterministically every turn, reads the real
-model, and gates on it. The gate parses the **family version**, not a substring — so
-Haiku **4.5** (`claude-haiku-4-5-…`, which literally contains "-5") is correctly treated as
-family 4 and **activates**, while `claude-sonnet-5` and `claude-fable-5` stay silent. If the
-model can't be determined, it activates (fails loud, never silently off).
+model, and gates on it. It stays silent for exactly one model — `claude-fable-5` (any suffix
+or point release) — and activates for everything else. If the model can't be determined, it
+activates (fails loud, never silently off).
 
 ## Requirements
 
@@ -32,7 +32,7 @@ model can't be determined, it activates (fails loud, never silently off).
 /plugin install fable-mode@fable-mode-marketplace
 ```
 
-That's it — it activates on your next non-Claude-5 turn.
+That's it — it activates on your next turn (unless you're on Fable 5).
 
 ## Install (manual — no plugin system)
 
@@ -62,9 +62,10 @@ path to where you dropped the script):
 Pipe a fake payload straight into the gate:
 
 ```
+echo '{"model":"claude-fable-5"}'          | node fable-mode/hooks/fable-mode-gate.mjs   # emits nothing (silent)
+echo '{"model":"claude-sonnet-5"}'         | node fable-mode/hooks/fable-mode-gate.mjs   # emits activation JSON
 echo '{"model":"claude-opus-4-8"}'         | node fable-mode/hooks/fable-mode-gate.mjs   # emits activation JSON
 echo '{"model":"claude-haiku-4-5-2025..."}'| node fable-mode/hooks/fable-mode-gate.mjs   # emits activation JSON
-echo '{"model":"claude-sonnet-5"}'         | node fable-mode/hooks/fable-mode-gate.mjs   # emits nothing (silent)
 ```
 
 ## Layout

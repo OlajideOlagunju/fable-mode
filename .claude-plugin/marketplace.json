@@ -7,7 +7,7 @@
     {
       "name": "fable-mode",
       "source": "./fable-mode",
-      "description": "Auto-activates the Fable Method working discipline on any non-Claude-5 model; stays silent on Claude 5+.",
+      "description": "Auto-activates the Fable Method working discipline on every model except Fable 5.",
       "version": "1.0.0"
     }
   ]

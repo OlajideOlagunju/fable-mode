@@ -2,7 +2,7 @@
   "name": "fable-mode",
   "displayName": "Fable Mode",
   "version": "1.0.0",
-  "description": "Bundles the Fable Method skill and a UserPromptSubmit hook that activates it automatically on any non-Claude-5 model (silent on Claude 5+).",
+  "description": "Bundles the Fable Method skill and a UserPromptSubmit hook that activates it on every model except Fable 5 (Fable 5 needs no reminder).",
   "author": {
     "name": "Ola Olagunju"
   },
